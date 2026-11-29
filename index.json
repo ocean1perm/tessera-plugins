@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generated": "2026-11-29T08:38:54Z",
+ "generated": "2026-11-29T16:45:34Z",
  "plugin_api": "0.29",
  "blocked": [],
  "featured": [
@@ -207,6 +207,11 @@
    "repo": "https://github.com/maxgramser/tessera-plugins",
    "repo_id": 1408945265,
    "path": "plugins/voice_assist"
+  },
+  "voice_assist_sputnik": {
+   "repo": "https://github.com/maxgramser/tessera-plugins",
+   "repo_id": 1408945265,
+   "path": "plugins/voice_assist_sputnik"
   },
   "waste_collection": {
    "repo": "https://github.com/maxgramser/tessera-plugins",
@@ -3557,6 +3562,245 @@
    "changelog": {
     "en": "# Changelog\n\n## 0.4.0 - 2026-10-25\n- The voice assistant takes its turn with the screen's other sounds. A doorbell's ring stops the wake word while someone is at the door and lets it listen again after; a question pauses music that plays, and the music stays paused after the answer, as it does for a ring.\n- Needs Tessera with plugin API 0.19 (dev); update the screen with it.\n\n## 0.3.0 - 2026-10-20\n- A popup over the screen while it listens, thinks and answers, also when the screen was dark or asleep: rings that ripple while it listens, an arc that turns while it thinks, what it heard and the answer word by word as it is spoken. It stays 30 seconds after the answer, with a close key. A new setting, Show popup, turns it off.\n- The thinking sound stops as soon as a long answer starts to play, instead of going on over its first words.\n- Needs Tessera with plugin API 0.18.\n\n## 0.2.3 - 2026-10-10\n- A new wake sound.\n\n## 0.2.2 - 2026-10-10\n- New wake and thinking sounds. The thinking sound plays again as soon as it ends, so its own length sets the rhythm.\n\n## 0.2.1 - 2026-10-10\n- Its sounds play through Tessera's own sound player; on a screen whose microphone and speaker share one bus, a sound that cannot play while it listens is left out.\n\n## 0.2.0 - 2026-10-10\n- A short sound when the screen starts to listen, and a soft plop again and again while Assist thinks, each with a setting to turn it off (Wake sound, Thinking sound).\n- In the top bar and on the tile, a microphone that lights up while it listens, dots in amber while it thinks and a speaker while it answers; the top bar item can show its icon alone.\n- Needs the screen's speaker as well.\n\n## 0.1.0 - 2026-10-10\n- First version: Home Assistant's Assist on the screen, with a wake phrase recognised on the screen, a tile, a top bar item and two settings.\n",
     "nl": "# Wijzigingen\n\n## 0.4.0 - 2026-10-25\n- De spraakassistent wacht zijn beurt af met de andere geluiden van het scherm. Een deurbel stopt het wekwoord zolang er iemand voor de deur staat en laat het daarna weer luisteren; een vraag pauzeert muziek die speelt, en de muziek blijft na het antwoord gepauzeerd, net als na de deurbel.\n- Heeft Tessera met plugin-API 0.19 (dev) nodig; werk het scherm daarmee bij.\n\n## 0.3.0 - 2026-10-20\n- Een popup over het scherm terwijl het luistert, nadenkt en antwoordt, ook als het scherm donker was of sliep: ringen die rimpelen tijdens het luisteren, een boog die draait tijdens het nadenken, wat het hoorde en het antwoord woord voor woord terwijl het wordt uitgesproken. Hij blijft 30 seconden staan na het antwoord, met een sluitknop. Een nieuwe instelling, Popup tonen, zet hem uit.\n- Het denkgeluid stopt zodra een lang antwoord begint te spelen, in plaats van door de eerste woorden heen te gaan.\n- Heeft Tessera met plugin-API 0.18 nodig.\n\n## 0.2.3 - 2026-10-10\n- Een nieuw geluid voor wakker worden.\n\n## 0.2.2 - 2026-10-10\n- Nieuwe geluiden voor wakker worden en nadenken. Het denkgeluid speelt opnieuw zodra het afgelopen is, dus de eigen lengte bepaalt het ritme.\n\n## 0.2.1 - 2026-10-10\n- De geluiden spelen via de eigen geluidsspeler van Tessera; op een scherm waarvan de microfoon en de luidspreker een bus delen, valt een geluid weg dat niet kan spelen zolang hij luistert.\n\n## 0.2.0 - 2026-10-10\n- Een kort geluid als het scherm begint te luisteren, en een zacht plopje steeds opnieuw zolang Assist nadenkt, elk met een instelling om het uit te zetten (Wekgeluid, Denkgeluid).\n- In de bovenbalk en op de tegel een microfoon die oplicht zolang hij luistert, stipjes in amber zolang hij nadenkt en een luidspreker zolang hij antwoordt; het item in de bovenbalk kan alleen zijn icoon tonen.\n- Heeft ook de luidspreker van het scherm nodig.\n\n## 0.1.0 - 2026-10-10\n- Eerste versie: Assist van Home Assistant op het scherm, met een wekzin die het scherm zelf herkent, een tegel, een item voor de bovenbalk en twee instellingen.\n"
+   },
+   "image": "store.png"
+  },
+  {
+   "id": "voice_assist_sputnik",
+   "repo": "https://github.com/maxgramser/tessera-plugins",
+   "repo_id": 1408945265,
+   "path": "plugins/voice_assist_sputnik",
+   "label": "tessera",
+   "status": "ok",
+   "release": {
+    "version": "0.5.0",
+    "sha": "74ee03ba990507d98cd21d9473b1bd99d7bc1ec2",
+    "date": "2026-11-29"
+   },
+   "manifest": {
+    "id": "voice_assist_sputnik",
+    "version": "0.5.0",
+    "api": "0.19",
+    "icon": "robot",
+    "maintainer": "ocean1perm",
+    "license": "MIT",
+    "stage": "beta",
+    "topics": [
+     "voice"
+    ],
+    "requires": {
+     "esphome": "2026.9.0",
+     "psram": true,
+     "features": [
+      "microphone",
+      "speaker",
+      "media_player"
+     ]
+    },
+    "boards": "any",
+    "flash_kb": 500,
+    "permissions": {
+     "network": [
+      "raw.githubusercontent.com"
+     ]
+    },
+    "attributes": [
+     "cloud"
+    ],
+    "privacy": "https://github.com/ocean1perm/tessera-plugins/tree/main/plugins/voice_assist_sputnik#privacy",
+    "tiles": [
+     {
+      "id": "assist",
+      "name": "tile_name",
+      "icon": "robot",
+      "sizes": {
+       "min": "1x1",
+       "max": "4x2"
+      },
+      "memory": 900,
+      "example": "tile_example"
+     },
+     {
+      "id": "sputnik",
+      "name": "tile_sputnik_name",
+      "icon": "robot",
+      "sizes": {
+       "min": "2x4",
+       "max": "2x4"
+      },
+      "memory": 900,
+      "pictures": 1,
+      "example": "tile_sputnik_example"
+     }
+    ],
+    "bar_items": [
+     {
+      "id": "busy",
+      "label": "bar_busy",
+      "icon": "robot",
+      "example": "bar_example"
+     }
+    ],
+    "settings": [
+     {
+      "key": "wake_word",
+      "label": "setting_wake_word",
+      "hint": "setting_wake_word_hint"
+     },
+     {
+      "key": "wake_phrase",
+      "label": "setting_wake_phrase",
+      "hint": "setting_wake_phrase_hint"
+     },
+     {
+      "key": "wake_sound",
+      "label": "setting_wake_sound",
+      "hint": "setting_wake_sound_hint"
+     },
+     {
+      "key": "thinking_sound",
+      "label": "setting_thinking_sound",
+      "hint": "setting_thinking_sound_hint"
+     },
+     {
+      "key": "show_popup",
+      "label": "setting_show_popup",
+      "hint": "setting_show_popup_hint"
+     }
+    ]
+   },
+   "translations": {
+    "en": {
+     "_meta": {
+      "name": "English"
+     },
+     "screen": {
+      "name": "Sputnik",
+      "listening": "Listening…",
+      "thinking": "Thinking…",
+      "answering": "Answering",
+      "failed": "That did not work",
+      "away": "Home Assistant is away",
+      "say_phrase": "Say “{phrase}”",
+      "tap_to_ask": "Tap to ask",
+      "wake_word": "Wake word",
+      "wake_phrase": "Wake phrase",
+      "ask": "Ask now",
+      "wake_sound": "Wake sound",
+      "thinking_sound": "Thinking sound",
+      "show_popup": "Show popup"
+     },
+     "app": {
+      "name": "Sputnik",
+      "summary": "Talk to Home Assistant's Assist from the screen: the wake word “Спутник” on the screen itself, the answer on its speaker.",
+      "tile_name": "Assistant",
+      "tile_example": "Say “Sputnik”",
+      "tile_sputnik_name": "Sputnik",
+      "tile_sputnik_example": "Say “Sputnik”",
+      "bar_busy": "Assistant",
+      "bar_example": "Listening…",
+      "setting_wake_word": "Wake word",
+      "setting_wake_word_hint": "Whether the screen listens for its wake phrase. Off, a tap on the assistant's tile still asks.",
+      "setting_wake_phrase": "Wake phrase",
+      "setting_wake_phrase_hint": "What you say to start a question. The screen recognises it itself, nothing leaves it until then.",
+      "setting_wake_sound": "Wake sound",
+      "setting_wake_sound_hint": "A short sound when the screen starts to listen, after the wake phrase or a tap.",
+      "setting_thinking_sound": "Thinking sound",
+      "setting_thinking_sound_hint": "A soft sound, again and again, while Home Assistant works out the answer.",
+      "setting_show_popup": "Show popup",
+      "setting_show_popup_hint": "A popup over the screen while it listens, thinks and answers, with what it heard and the answer as it is spoken."
+     }
+    },
+    "nl": {
+     "_meta": {
+      "name": "Nederlands"
+     },
+     "screen": {
+      "name": "Spoetnik",
+      "listening": "Luistert…",
+      "thinking": "Denkt na…",
+      "answering": "Antwoordt",
+      "failed": "Dat lukte niet",
+      "away": "Home Assistant is weg",
+      "say_phrase": "Zeg “{phrase}”",
+      "tap_to_ask": "Tik om te vragen",
+      "wake_word": "Wekwoord",
+      "wake_phrase": "Wekzin",
+      "ask": "Nu vragen",
+      "wake_sound": "Wekgeluid",
+      "thinking_sound": "Denkgeluid",
+      "show_popup": "Popup tonen"
+     },
+     "app": {
+      "name": "Spoetnik",
+      "summary": "Praat vanaf het scherm met Assist van Home Assistant: het wekwoord “Спутник” op het scherm zelf, het antwoord uit zijn speaker.",
+      "tile_name": "Assistent",
+      "tile_example": "Zeg “Spoetnik”",
+      "tile_sputnik_name": "Spoetnik",
+      "tile_sputnik_example": "Zeg “Spoetnik”",
+      "bar_busy": "Assistent",
+      "bar_example": "Luistert…",
+      "setting_wake_word": "Wekwoord",
+      "setting_wake_word_hint": "Of het scherm luistert naar zijn wekzin. Uit vraagt een tik op de tegel van de assistent nog steeds.",
+      "setting_wake_phrase": "Wekzin",
+      "setting_wake_phrase_hint": "Wat je zegt om een vraag te beginnen. Het scherm herkent het zelf; tot dan verlaat er niets het scherm.",
+      "setting_wake_sound": "Wekgeluid",
+      "setting_wake_sound_hint": "Een kort geluid als het scherm begint te luisteren, na de wekzin of een tik.",
+      "setting_thinking_sound": "Denkgeluid",
+      "setting_thinking_sound_hint": "Een zacht geluid, steeds opnieuw, zolang Home Assistant het antwoord bedenkt.",
+      "setting_show_popup": "Popup tonen",
+      "setting_show_popup_hint": "Een popup over het scherm terwijl het luistert, nadenkt en antwoordt, met wat het hoorde en het antwoord terwijl het wordt uitgesproken."
+     }
+    },
+    "ru": {
+     "_meta": {
+      "name": "Русский"
+     },
+     "screen": {
+      "name": "Спутник",
+      "listening": "Слушаю…",
+      "thinking": "Думаю…",
+      "answering": "Отвечаю",
+      "failed": "Не получилось",
+      "away": "HA недоступен",
+      "say_phrase": "Скажите «{phrase}»",
+      "tap_to_ask": "Нажмите, чтобы спросить",
+      "wake_word": "Активация голосом",
+      "wake_phrase": "Фраза активации",
+      "ask": "Спросите сейчас",
+      "wake_sound": "Звук активации",
+      "thinking_sound": "Звук обработки",
+      "show_popup": "Показывать всплывающее окно"
+     },
+     "app": {
+      "name": "Спутник",
+      "summary": "Общайтесь с Assist из Home Assistant прямо с экрана: фраза «Спутник» распознаётся самим экраном, а ответ звучит из его динамика.",
+      "tile_name": "Помощник",
+      "tile_example": "Скажите «Спутник»",
+      "tile_sputnik_name": "Спутник",
+      "tile_sputnik_example": "Скажите «Спутник»",
+      "bar_busy": "Помощник",
+      "bar_example": "Слушаю…",
+      "setting_wake_word": "Активация голосом",
+      "setting_wake_word_hint": "Должен ли экран ожидать фразу активации. Если выключено, спросить всё равно можно нажатием на плитку помощника.",
+      "setting_wake_phrase": "Фраза активации",
+      "setting_wake_phrase_hint": "Что нужно сказать, чтобы задать вопрос. Экран распознаёт фразу локально — до этого момента никакие данные не отправляются.",
+      "setting_wake_sound": "Звук активации",
+      "setting_wake_sound_hint": "Короткий сигнал, когда экран начинает слушать после фразы активации или нажатия.",
+      "setting_thinking_sound": "Звук обработки",
+      "setting_thinking_sound_hint": "Тихий повторяющийся сигнал, пока Home Assistant готовит ответ.",
+      "setting_show_popup": "Показывать всплывающее окно",
+      "setting_show_popup_hint": "Окно поверх экрана во время прослушивания, обработки и ответа, где отображается распознанный запрос и озвучиваемый текст."
+     }
+    }
+   },
+   "readme": {
+    "en": "# Sputnik voice assistant\n\nTalk to Home Assistant's Assist from the screen. The screen listens for the Russian wake word **«Спутник»** on its\nown, and only then sends what you say to Home Assistant; the answer comes from the screen's speaker.\n\nSpeech to text, the conversation and text to speech are whatever your Home Assistant uses for Assist: its own\nconversation agent with Whisper and Piper, Home Assistant Cloud, or an AI such as OpenAI or Claude. The screen is a\nvoice satellite in Home Assistant, in the area you give it.\n\nThis is the voice assistant with its own wake word and its own 2 × 4 tile: it installs beside the stock Voice assistant\nas `voice_assist_sputnik`, with the tiles `plugin:voice_assist_sputnik.assist` and `plugin:voice_assist_sputnik.sputnik`.\n\n## What you need\n\n- A screen with a microphone and a speaker: a board that brings them (the reTerminal D1001, the Guition P4 screens) or a\n  plugin that does.\n- An Assist pipeline in Home Assistant (Settings, Voice assistants) with speech to text and text to speech.\n\n## Set up\n\n1. In Tessera, open **Plugins**, choose **Sputnik** and tick your screens. Each screen builds once with it. The build\n   downloads the wake word model (`sputnik.tflite`) from this plugin's repository, so ESPHome needs the internet then;\n   the screen itself downloads nothing.\n2. In Home Assistant, open the screen's device (Settings, Devices) and choose its Assist pipeline under\n   **Assist pipeline**, if it is not the preferred one.\n3. Put a tile on a page:\n   - **Assistant** at any size from 1 × 1 to 2 × 4: it says what the assistant does, and a tap asks a question without\n     the wake word, or stops one.\n   - **Sputnik** at 2 × 4, its only size: while the assistant waits it shows the picture `client_connected.jpg` with the\n     words **«Скажите «Спутник»»** at the top of the tile; while it listens, thinks or answers it shows what the\n     Assistant tile shows. A tap asks, or stops.\n4. Optional: add **Assistant** to a page's top bar (Top bar, Add, From plugins). It shows while the assistant listens,\n   thinks or answers.\n\n## On the screen\n\nHold the top bar, then **Settings**, **Plugins**, **Sputnik**:\n\n- **Wake word**: whether the screen listens for its wake phrase. Off, a tap on a tile still asks.\n- **Wake phrase**: **Спутник** (the default), Okay Nabu, Hey Jarvis or Hey Mycroft. The screen recognises the phrase\n  itself, with a microWakeWord model in `components/voice_assist_sputnik/microwakeword/`: `sputnik.json` and\n  `sputnik.tflite`. Its words, its sounds and its picture are in that folder; a fork of your own can swap them.\n- **Wake sound**: a short sound when the screen starts to listen, after the wake phrase or a tap.\n- **Thinking sound**: a soft sound, again and again, while Home Assistant works out the answer.\n- **Show popup**: a popup over the screen while it listens, thinks and answers (on unless you turn it off). See below.\n- **Ask now**: asks a question at once.\n\nThe settings are entities of the screen in Home Assistant too (\"Wake word\", \"Wake phrase\", \"Wake sound\", \"Thinking\nsound\", \"Show popup\"), and the editor shows them in the plugin's details on the screen's Plugins tab. The screen's own\n**Microphone** switch, on a board that has one, silences it for the assistant as well.\n\n## The popup\n\nAs soon as the screen hears its wake phrase, or you tap a tile, a popup comes over the screen, also when the screen was\ndark or asleep. Rings ripple out of the microphone while it listens, an arc turns while Home Assistant thinks, and\nunder them comes what it heard and then the answer, word by word as the speaker says it; a long answer shows its last\nlines. The popup stays 30 seconds after the answer so you can read it again. Its close key, a tap on it or a tap beside\nit closes it sooner; while a question goes on, a tap on the popup stops it. It needs Tessera with plugin API 0.18.\n\nThe words of the answer come all at once from Home Assistant, at the end of its answer: Home Assistant does not send an\nanswer in pieces to an ESPHome screen while it is being written. The popup shows them at the pace of speech, in step\nwith the speaker.\n\n## The 2 × 4 tile\n\nThe **Sputnik** tile is 2 × 4 cells and has no other size. It fills its card with `client_connected.jpg` while the\nassistant waits, and writes the wake phrase at the top of the card (\"Скажите «Спутник»\", or what the Wake phrase setting\nsays, \"Tap to ask\" when the wake word is off, \"Home Assistant is away\" when the screen is not connected). The picture\nfills the card under those words and is cut to it, the way a photo fills a frame.\n\nA board without pictures (the CYD, the Waveshare 3.5-inch, the Hosyond 4-inch) shows the same words over the assistant's\nown layout instead. The tile needs a grid of four rows (the Guition P4 screens); on a smaller grid the editor has no\nroom for it.\n\n## The picture, and privacy\n\nThe wake phrase is recognised on the screen itself; nothing leaves the screen until it is heard or you tap a tile.\nAfter that the question goes to your Home Assistant and on to whatever speech and conversation services its pipeline\nuses.\n\nThe picture of the 2 × 4 tile is fetched by the Tessera app, not by the screen: from this plugin's own repository\n(`raw.githubusercontent.com`), at most once per screen's picture store. That is why the plugin is marked **cloud** and\nasks for the host `raw.githubusercontent.com`; it is a static picture of this plugin, and nothing about you is sent with\nit. A screen that cannot reach the address keeps the words at the top of the tile and the assistant's own layout under\nthem.\n",
+    "nl": "# Spoetnik-spraakassistent\n\nPraat vanaf het scherm met Assist van Home Assistant. Het scherm luistert zelf naar het Russische wekwoord\n**«Спутник»** en stuurt pas daarna wat je zegt naar Home Assistant; het antwoord komt uit de speaker van het scherm.\n\nSpraak naar tekst, het gesprek en tekst naar spraak zijn wat je Home Assistant voor Assist gebruikt: zijn eigen\ngespreksagent met Whisper en Piper, Home Assistant Cloud, of een AI zoals OpenAI of Claude. Het scherm is een\nspraaksatelliet in Home Assistant, in het gebied dat je het geeft.\n\nDit is de spraakassistent met een eigen wekwoord en een eigen tegel van 2 × 4: hij staat naast de gewone\nSpraakassistent als `voice_assist_sputnik`, met de tegels `plugin:voice_assist_sputnik.assist` en\n`plugin:voice_assist_sputnik.sputnik`.\n\n## Wat je nodig hebt\n\n- Een scherm met een microfoon en een speaker: een bord dat ze meebrengt (de reTerminal D1001, de Guition P4-schermen)\n  of een plugin die dat doet.\n- Een Assist-pipeline in Home Assistant (Instellingen, Spraakassistenten) met spraak naar tekst en tekst naar spraak.\n\n## Instellen\n\n1. Open in Tessera **Plugins**, kies **Spoetnik** en vink je schermen aan. Elk scherm bouwt één keer met de plugin. De\n   build haalt het wekwoordmodel (`sputnik.tflite`) uit deze repository, dus ESPHome heeft dan internet nodig; het\n   scherm zelf haalt niets op.\n2. Open in Home Assistant het apparaat van het scherm (Instellingen, Apparaten) en kies onder **Assist-pipeline** de\n   pipeline, als het niet de voorkeurspipeline is.\n3. Zet een tegel op een pagina:\n   - **Assistent**, elke maat van 1 × 1 tot 2 × 4: hij zegt wat de assistent doet, en een tik stelt een vraag zonder\n     het wekwoord, of stopt er een.\n   - **Spoetnik** van 2 × 4, zijn enige maat: terwijl de assistent wacht toont hij de afbeelding `client_connected.jpg`\n     met de woorden **«Скажите «Спутник»»** boven aan de tegel; terwijl hij luistert, nadenkt of antwoordt toont hij wat\n     de tegel Assistent toont. Een tik stelt een vraag, of stopt er een.\n4. Optioneel: zet **Assistent** in de bovenbalk van een pagina (Bovenbalk, Toevoegen, Van plugins). Hij verschijnt\n   terwijl de assistent luistert, nadenkt of antwoordt.\n\n## Op het scherm\n\nHoud de bovenbalk vast en open **Instellingen**, **Plugins**, **Spoetnik**:\n\n- **Wekwoord**: of het scherm naar zijn wekzin luistert. Uit vraagt een tik op een tegel nog steeds.\n- **Wekzin**: **Спутник** (de standaard), Okay Nabu, Hey Jarvis of Hey Mycroft. Het scherm herkent de zin zelf, met een\n  microWakeWord-model in `components/voice_assist_sputnik/microwakeword/`: `sputnik.json` en `sputnik.tflite`. De\n  woorden, de geluiden en de afbeelding staan in die map; een eigen vork kan ze vervangen.\n- **Wekgeluid**: een kort geluid als het scherm begint te luisteren, na de wekzin of een tik.\n- **Denkgeluid**: een zacht geluid, steeds opnieuw, zolang Home Assistant het antwoord bedenkt.\n- **Popup tonen**: een popup over het scherm terwijl het luistert, nadenkt en antwoordt (aan, tenzij je hem uitzet).\n  Zie hieronder.\n- **Nu vragen**: stelt meteen een vraag.\n\nDe instellingen zijn ook entiteiten van het scherm in Home Assistant (\"Wekwoord\", \"Wekzin\", \"Wekgeluid\",\n\"Denkgeluid\", \"Popup tonen\"), en de editor toont ze in de details van de plugin op het tabblad Plugins van het scherm.\nDe eigen **Microfoon**-schakelaar van het scherm, op een bord dat er een heeft, zet hem ook voor de assistent uit.\n\n## De popup\n\nZodra het scherm zijn wekzin hoort, of je op een tegel tikt, komt er een popup over het scherm, ook als het scherm\ndonker of in slaap was. Ringen golven uit de microfoon terwijl het luistert, een boog draait terwijl Home Assistant\nnadenkt, en daaronder komt wat het hoorde en dan het antwoord, woord voor woord zoals de speaker het zegt; een lang\nantwoord toont zijn laatste regels. De popup blijft 30 seconden na het antwoord staan, zodat je het opnieuw kunt lezen.\nZijn sluitknop, een tik erop of een tik ernaast sluit hem eerder; terwijl een vraag loopt, stopt een tik op de popup\nhem. Hij vraagt Tessera met plugin-API 0.18.\n\nDe woorden van het antwoord komen in één keer van Home Assistant, aan het einde van zijn antwoord: Home Assistant\nstuurt een antwoord niet in stukjes naar een ESPHome-scherm terwijl het wordt geschreven. De popup toont ze in het\ntempo van spreken, gelijk met de speaker.\n\n## De tegel van 2 × 4\n\nDe tegel **Spoetnik** is 2 × 4 cellen en heeft geen andere maat. Hij vult zijn kaart met `client_connected.jpg`\nterwijl de assistent wacht, en schrijft de wekzin boven aan de kaart (\"Скажите «Спутник»\", of wat de instelling Wekzin\nzegt, \"Tik om te vragen\" als het wekwoord uit staat, \"Home Assistant is weg\" als het scherm niet verbonden is). De\nafbeelding vult de kaart onder die woorden en wordt erop bijgesneden, zoals een foto een lijst vult.\n\nEen bord zonder afbeeldingen (de CYD, de Waveshare 3,5-inch, de Hosyond 4-inch) toont dezelfde woorden boven de gewone\nindeling van de assistent. De tegel vraagt een raster van vier rijen (de Guition P4-schermen); op een kleiner raster\nheeft de editor er geen plaats voor.\n\n## De afbeelding en privacy\n\nDe wekzin wordt op het scherm zelf herkend; er verlaat niets het scherm tot hij gehoord is of je op een tegel tikt.\nDaarna gaat de vraag naar je Home Assistant en verder naar de spraak- en gespreksdiensten die zijn pipeline gebruikt.\n\nDe afbeelding van de tegel van 2 × 4 wordt door de Tessera-app opgehaald, niet door het scherm: uit deze repository\n(`raw.githubusercontent.com`), hoogstens één keer per afbeeldingenopslag van een scherm. Daarom is de plugin **cloud**\nen vraagt hij de host `raw.githubusercontent.com`; het is een vaste afbeelding van deze plugin, en er gaat niets over\njou mee. Een scherm dat het adres niet bereikt houdt de woorden boven aan de tegel en de gewone indeling van de\nassistent eronder.\n"
+   },
+   "changelog": {
+    "en": "# Changelog\n\n## 0.5.0 - 2026-11-29\n- First version of the Sputnik fork of the voice assistant, under its own id `voice_assist_sputnik`: it installs\n  beside the stock Voice assistant, with the tiles `plugin:voice_assist_sputnik.assist` and\n  `plugin:voice_assist_sputnik.sputnik`.\n- Wake phrase **Спутник**, the default: a microWakeWord model of its own (`sputnik.tflite`), beside Okay Nabu, Hey\n  Jarvis and Hey Mycroft. ESPHome downloads the model from this repository at build time; the screen fetches nothing.\n- The new 2 × 4 tile **Sputnik**, its only size: while the assistant waits it shows `client_connected.jpg` with the\n  wake phrase at the top of the tile; while it listens, thinks or answers it shows what the Assistant tile shows.\n- The picture is fetched by the Tessera app from this plugin's repository, so the plugin is marked **cloud** and names\n  the host `raw.githubusercontent.com`. A screen that cannot reach it keeps the words and the assistant's own layout.\n- Needs Tessera with plugin API 0.19 (dev).\n",
+    "nl": "# Changelog\n\n## 0.5.0 - 2026-11-29\n- Eerste versie van de Spoetnik-vork van de spraakassistent, onder een eigen id `voice_assist_sputnik`: hij staat naast\n  de gewone Spraakassistent, met de tegels `plugin:voice_assist_sputnik.assist` en\n  `plugin:voice_assist_sputnik.sputnik`.\n- Wekzin **Спутник**, de standaard: een eigen microWakeWord-model (`sputnik.tflite`), naast Okay Nabu, Hey Jarvis en\n  Hey Mycroft. ESPHome haalt het model bij de build uit deze repository; het scherm haalt zelf niets op.\n- De nieuwe tegel **Spoetnik** van 2 × 4, zijn enige maat: terwijl de assistent wacht toont hij `client_connected.jpg`\n  met de wekzin boven aan de tegel; terwijl hij luistert, nadenkt of antwoordt toont hij wat de tegel Assistent toont.\n- De afbeelding wordt door de Tessera-app uit deze repository gehaald, daarom is de plugin **cloud** en noemt hij de\n  host `raw.githubusercontent.com`. Een scherm dat hem niet bereikt houdt de woorden en de gewone indeling van de\n  assistent.\n- Vraagt Tessera met plugin-API 0.19 (dev).\n"
    },
    "image": "store.png"
   },
