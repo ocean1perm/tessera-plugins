@@ -2,9 +2,9 @@
  "format": 1,
  "plugins": {
   "air_quality": {
-   "likes": 4,
+   "likes": 5,
    "rating": 4.4,
-   "ratings": 13,
+   "ratings": 14,
    "homes": 21
   },
   "av_wall_panel_controls": {
@@ -46,8 +46,8 @@
   "custom_card": {
    "likes": 30,
    "rating": 4.7,
-   "ratings": 103,
-   "homes": 83
+   "ratings": 104,
+   "homes": 84
   },
   "dwd_rain": {
    "likes": 5,
@@ -154,7 +154,7 @@
   "screen_camera": {
    "likes": 11,
    "rating": 4.7,
-   "ratings": 41,
+   "ratings": 42,
    "homes": 63
   },
   "select_buttons": {
@@ -238,7 +238,7 @@
   "waze_traveltime": {
    "likes": 4,
    "rating": 4.4,
-   "ratings": 8,
+   "ratings": 9,
    "homes": 10
   },
   "weather_warnings": {
@@ -250,13 +250,13 @@
   "wifi_qr": {
    "likes": 7,
    "rating": 4.6,
-   "ratings": 20,
+   "ratings": 21,
    "homes": 17
   },
   "world_clock": {
    "likes": 4,
-   "rating": 4.5,
-   "ratings": 22,
+   "rating": 4.6,
+   "ratings": 23,
    "homes": 19
   }
  }
