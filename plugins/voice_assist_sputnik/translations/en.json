@@ -3,7 +3,7 @@
     "name": "English"
   },
   "screen": {
-    "name": "Voice assistant",
+    "name": "Sputnik",
     "listening": "Listening…",
     "thinking": "Thinking…",
     "answering": "Answering",
@@ -19,10 +19,12 @@
     "show_popup": "Show popup"
   },
   "app": {
-    "name": "Voice assistant",
-    "summary": "Talk to Home Assistant's Assist from the screen: a wake word on the screen itself, the answer on its speaker.",
+    "name": "Sputnik",
+    "summary": "Talk to Home Assistant's Assist from the screen: the wake word “Спутник” on the screen itself, the answer on its speaker.",
     "tile_name": "Assistant",
-    "tile_example": "Say “Okay Nabu”",
+    "tile_example": "Say “Sputnik”",
+    "tile_sputnik_name": "Sputnik",
+    "tile_sputnik_example": "Say “Sputnik”",
     "bar_busy": "Assistant",
     "bar_example": "Listening…",
     "setting_wake_word": "Wake word",

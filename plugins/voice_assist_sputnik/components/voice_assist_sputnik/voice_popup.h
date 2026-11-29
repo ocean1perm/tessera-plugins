@@ -7,7 +7,7 @@
 
 #include "esphome/components/smart_display/plugin_api.h"
 
-namespace esphome::voice_assist {
+namespace esphome::voice_assist_sputnik {
 
 // Where a question is: Home Assistant's Assist pipeline tells it through voice_assistant's triggers (plugin.yaml).
 enum class Phase : uint8_t { IDLE, LISTENING, THINKING, ANSWERING, FAILED };
@@ -212,4 +212,4 @@ class VoicePopup : public tessera::Popup {
   lv_obj_t *ripples_[2]{}, *ring_{}, *arc_{}, *fill_{}, *icon_{}, *dots_[3]{}, *word_{}, *heard_{}, *box_{}, *said_{};
 };
 
-}  // namespace esphome::voice_assist
+}  // namespace esphome::voice_assist_sputnik

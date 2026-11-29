@@ -1,8 +1,11 @@
-# What a screen gets when it takes this plugin: a wake word that runs on the screen itself, Home Assistant's Assist
-# pipeline for everything after it, and two settings. The microphone and the media player are the screen's
-# (ts_microphone, ts_media_player: the features this plugin needs), so nothing here owns a bus or a pin.
+# What a screen gets when it takes this plugin: a wake word that runs on the screen itself (the Russian word "спутник"
+# among the models), Home Assistant's Assist pipeline for everything after it, and the settings. The microphone and the
+# media player are the screen's (ts_microphone, ts_media_player: the features this plugin needs), so nothing here owns
+# a bus or a pin.
 
-# The wake words, all three on the screen; Wake phrase chooses the one that listens.
+# The wake words, all four on the screen; Wake phrase chooses the one that listens. The Sputnik model is a
+# microWakeWord model of this plugin (components/voice_assist_sputnik/microwakeword): ESPHome downloads its manifest
+# and sputnik.tflite beside it at build time, so the screen itself fetches nothing.
 micro_wake_word:
   id: va_wake
   microphone:
@@ -10,6 +13,8 @@ micro_wake_word:
     channels: 0
   stop_after_detection: false
   models:
+    - model: "https://raw.githubusercontent.com/ocean1perm/tessera-plugins/main/plugins/voice_assist_sputnik/components/voice_assist_sputnik/microwakeword/sputnik.json"
+      id: va_sputnik
     - model: okay_nabu
       id: va_okay_nabu
     - model: hey_jarvis
@@ -35,7 +40,7 @@ voice_assistant:
   auto_gain: 31dBFS
   volume_multiplier: 2.0
   # The wake word and a session go through the screen's audio owner (plugin API 0.19): listen() and session() claim the
-  # microphone and the speaker as the voice, and a doorbell's ring takes them (components/voice_assist).
+  # microphone and the speaker as the voice, and a doorbell's ring takes them (components/voice_assist_sputnik).
   on_client_connected:
     - if:
         condition:
@@ -45,9 +50,9 @@ voice_assistant:
   on_client_disconnected:
     - lambda: 'id(va_assistant)->request_stop(); id(va_plugin).listen(false);'
   on_listening:
-    - lambda: 'id(va_plugin).session(true); id(va_plugin).phase(esphome::voice_assist::Phase::LISTENING);'
+    - lambda: 'id(va_plugin).session(true); id(va_plugin).phase(esphome::voice_assist_sputnik::Phase::LISTENING);'
   on_stt_vad_end:
-    - lambda: 'id(va_plugin).phase(esphome::voice_assist::Phase::THINKING);'
+    - lambda: 'id(va_plugin).phase(esphome::voice_assist_sputnik::Phase::THINKING);'
   on_stt_end:
     - lambda: 'id(va_plugin).heard(x);'
   on_tts_start:
@@ -107,6 +112,8 @@ switch:
     on_turn_off:
       - lambda: 'id(va_plugin).popup_off();'
 
+# The four wake words in the order of `phrases` below. The Sputnik model is the first and the default: the screen
+# listens for "спутник" until a person chooses another phrase.
 select:
   - platform: template
     id: va_wake_phrase
@@ -114,19 +121,19 @@ select:
     icon: mdi:chat-processing
     optimistic: true
     restore_value: true
-    options: ["Okay Nabu", "Hey Jarvis", "Hey Mycroft"]
-    initial_option: "Okay Nabu"
+    options: ["Спутник", "Okay Nabu", "Hey Jarvis", "Hey Mycroft"]
+    initial_option: "Спутник"
     entity_category: config
     on_value:
       - lambda: 'id(va_plugin).choose_phrase(i);'
 
-voice_assist:
+voice_assist_sputnik:
   id: va_plugin
   assistant: va_assistant
   wake_word: va_wake
   wake_word_on: va_wake_word
   wake_phrase: va_wake_phrase
-  phrases: [va_okay_nabu, va_hey_jarvis, va_hey_mycroft]
+  phrases: [va_sputnik, va_okay_nabu, va_hey_jarvis, va_hey_mycroft]
   speaker: ts_speaker
   media_player: ts_media_player
   wake_sound_on: va_wake_sound

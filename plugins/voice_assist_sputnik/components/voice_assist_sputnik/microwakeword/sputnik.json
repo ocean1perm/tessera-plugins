@@ -1,0 +1,16 @@
+{
+  "type": "micro",
+  "wake_word": "Спутник",
+  "author": "ocean1perm",
+  "website": "https://github.com/ocean1perm/tessera-plugins",
+  "model": "sputnik.tflite",
+  "trained_languages": ["ru"],
+  "version": 2,
+  "micro": {
+    "probability_cutoff": 0.92,
+    "feature_step_size": 10,
+    "sliding_window_size": 5,
+    "tensor_arena_size": 45672,
+    "minimum_esphome_version": "2024.7.0"
+  }
+}

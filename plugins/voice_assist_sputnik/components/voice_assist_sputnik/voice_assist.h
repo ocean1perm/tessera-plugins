@@ -13,12 +13,13 @@
 #include "esphome/components/smart_display/plugin_sound.h"
 #include "voice_popup.h"
 
-namespace esphome::voice_assist {
+namespace esphome::voice_assist_sputnik {
 
-// The plugin: a tile that says what the assistant does and asks it on a tap, an item for the top bar while it is busy,
-// on the screen's settings page the wake word, the phrase it listens for, its two sounds and a row that asks now, and
-// the sounds themselves: one when it starts to listen, a plop again and again while Assist thinks; and the popup of a
-// question (voice_popup.h), from the moment it listens until a while after it answered.
+// The plugin: a tile that says what the assistant does and asks it on a tap, a 2 x 4 tile that shows its picture while
+// it waits, an item for the top bar while it is busy, on the screen's settings page the wake word, the phrase it listens
+// for, its two sounds and a row that asks now, and the sounds themselves: one when it starts to listen, a plop again and
+// again while Assist thinks; and the popup of a question (voice_popup.h), from the moment it listens until a while
+// after it answered.
 class VoiceAssist : public Component, public tessera::Plugin {
  public:
   void setup() override;
@@ -119,4 +120,4 @@ class VoiceAssist : public Component, public tessera::Plugin {
   uint32_t answered_at_{0};     // millis() of the last reply, or of the failure
 };
 
-}  // namespace esphome::voice_assist
+}  // namespace esphome::voice_assist_sputnik

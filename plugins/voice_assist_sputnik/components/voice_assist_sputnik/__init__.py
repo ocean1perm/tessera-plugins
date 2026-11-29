@@ -1,8 +1,8 @@
-"""Voice assistant: Home Assistant's Assist on the screen, its state on a tile and in the top bar.
+"""Sputnik voice assistant: Home Assistant's Assist on the screen, its state on two tiles and in the top bar.
 
 The wake word (micro_wake_word), the Assist pipeline (voice_assistant) and the settings are ESPHome components of
-plugin.yaml; this component shows what they do (on a tile, in the top bar and in a popup while a question goes on), takes a tap,
-and plays its two sounds on the screen's speaker
+plugin.yaml; this component shows what they do (on the assistant's tile and on the 2 x 4 Sputnik tile, in the top bar
+and in a popup while a question goes on), takes a tap, and plays its two sounds on the screen's speaker
 (ts_speaker): sounds/wake.wav when it listens, sounds/thinking.wav again and again while Assist thinks. A sound is a
 WAV file of 16-bit samples, mono or stereo, best at the screen's own rate (48 kHz); swap the file to change it.
 register_plugin() takes the id, version and the screen's texts from the manifest and translations/ beside this folder.
@@ -36,7 +36,7 @@ def check_sounds(config):
         smart_display.read_sound(SOUNDS / f"{name}.wav")
     return config
 
-voice_assist_ns = cg.esphome_ns.namespace("voice_assist")
+voice_assist_ns = cg.esphome_ns.namespace("voice_assist_sputnik")
 VoiceAssist = voice_assist_ns.class_("VoiceAssist", cg.Component)
 
 CONFIG_SCHEMA = cv.All(cv.Schema(

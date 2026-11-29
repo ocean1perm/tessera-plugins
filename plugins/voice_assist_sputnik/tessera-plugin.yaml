@@ -1,14 +1,14 @@
-# Voice assistant: Home Assistant's own Assist on the screen. The screen listens for a wake word on its own (ESPHome's
-# micro_wake_word), then hands what it hears to Home Assistant's Assist pipeline (ESPHome's voice_assistant) and plays
-# the answer on its media player. Speech to text, the conversation agent and text to speech are whatever Home
-# Assistant is set up with: its own, Whisper and Piper, OpenAI, Claude. It plays a sound when it starts to listen and a
-# sound while Assist thinks (components/voice_assist/sounds). It needs a microphone, a speaker and a media player, which
-# a board brings (features/audio.yaml) or a plugin.
-id: voice_assist
-version: 0.4.0
+# Sputnik voice assistant: Home Assistant's own Assist on the screen, with a wake word for the Russian word "спутник".
+# The screen listens on its own (ESPHome's micro_wake_word, the model in components/voice_assist_sputnik/microwakeword),
+# then hands what it hears to Home Assistant's Assist pipeline (ESPHome's voice_assistant) and plays the answer on its
+# media player. Speech to text, the conversation agent and text to speech are whatever Home Assistant is set up with:
+# its own, Whisper and Piper, OpenAI, Claude. It plays a sound when it starts to listen and a sound while Assist thinks.
+# It needs a microphone, a speaker and a media player, which a board brings (features/audio.yaml) or a plugin.
+id: voice_assist_sputnik
+version: 0.5.0
 api: "0.19"
 icon: robot
-maintainer: MaxGramser
+maintainer: ocean1perm
 license: MIT
 stage: beta
 topics: [voice]
@@ -17,15 +17,31 @@ requires:
   psram: true
   features: [microphone, speaker, media_player]
 boards: any
-flash_kb: 420
+flash_kb: 500
+
+# The picture of the 2 x 4 tile while the assistant waits (components/voice_assist_sputnik/images/client_connected.jpg)
+# comes from this plugin's own repository: the app fetches it, the screen itself fetches nothing.
+permissions:
+  network: [raw.githubusercontent.com]
+attributes: [cloud]
+privacy: https://github.com/ocean1perm/tessera-plugins/tree/main/plugins/voice_assist_sputnik#privacy
 
 tiles:
+  # The assistant's tile at any size: what it does now, and a tap asks.
   - id: assist
     name: tile_name
     icon: robot
     sizes: { min: 1x1, max: 4x2 }
     memory: 900
     example: tile_example
+  # The 2 x 4 tile: while the assistant waits it shows its picture with the wake phrase over it.
+  - id: sputnik
+    name: tile_sputnik_name
+    icon: robot
+    sizes: { min: 2x4, max: 2x4 }
+    memory: 900
+    pictures: 1
+    example: tile_sputnik_example
 
 bar_items:
   - { id: busy, label: bar_busy, icon: robot, example: bar_example }

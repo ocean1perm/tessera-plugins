@@ -3,7 +3,7 @@
 #include "esphome/components/api/api_server.h"
 #include "esphome/core/hal.h"
 
-namespace esphome::voice_assist {
+namespace esphome::voice_assist_sputnik {
 
 using tessera::Font;
 namespace ui = tessera::ui;
@@ -26,10 +26,19 @@ static constexpr uint32_t SPOKEN_CHARS_PER_S = 15;
 static constexpr uint32_t HEARD_AFTER_MS = 1500;
 static bool is_on(switch_::Switch *s) { return s == nullptr || s->state; }
 
-// The tile: the assistant's icon, what it does now, and under it what it heard or answered. A tap asks, or stops.
+// The picture of the 2 x 4 tile while the assistant waits: this plugin's own, in its repository. The app fetches it (the
+// plugin's permissions.network names the host; the screen never fetches anything itself), and the tile asks for it as
+// every picture of a tile comes.
+static constexpr char CLIENT_CONNECTED_URL[] =
+    "https://raw.githubusercontent.com/ocean1perm/tessera-plugins/main/plugins/voice_assist_sputnik/"
+    "components/voice_assist_sputnik/images/client_connected.jpg";
+
+// The tile: the assistant's icon, what it does now, and under it what it heard or answered. The 2 x 4 `sputnik` tile
+// (picture_ true) shows its picture with the words of the wake phrase over it while the assistant waits, and what the
+// assistant's own tile shows while it listens, thinks or answers. A tap asks, or stops.
 class AssistTile : public tessera::Tile {
  public:
-  explicit AssistTile(VoiceAssist *plugin) : plugin_(plugin) {}
+  AssistTile(VoiceAssist *plugin, bool picture) : plugin_(plugin), picture_(picture) {}
 
   void create(const tessera::TileContext &c) override {
     width_ = c.width;
@@ -44,31 +53,84 @@ class AssistTile : public tessera::Tile {
       lv_obj_set_style_text_align(status_, LV_TEXT_ALIGN_CENTER, 0);
       lv_obj_set_style_text_align(detail_, LV_TEXT_ALIGN_CENTER, 0);
     }
+    // The 2 x 4 tile's picture, under the words of the wake phrase. A board without pictures (the CYD) shows the tile
+    // as the assistant's own, without it.
+    if (picture_ && ui::pictures()) {
+      caption_ = ui::label(c.parent, Font::TITLE, theme::INK);
+      lv_obj_set_style_text_align(caption_, LV_TEXT_ALIGN_CENTER, 0);
+      place_ = ui::picture(c.parent, tessera::Placeholder::NONE);
+    }
+    refresh_();
   }
 
-  void on_tick(uint32_t) override {
-    const Phase phase = plugin_->current();
-    const bool busy = phase == Phase::LISTENING || phase == Phase::THINKING || phase == Phase::ANSWERING;
-    const bool failed = plugin_->showing_failure();
-    ui::set_text(icon_, ui::icon(plugin_->phase_icon()));
-    ui::set_tone(icon_, plugin_->phase_tone(), theme::MUTED);
-    std::string status = busy || failed ? plugin_->phase_word() : plugin_->idle_line();
-    // Under it: what was heard while it thinks, the reply while and after it answers.
-    std::string detail;
-    if (phase == Phase::THINKING) detail = plugin_->question();
-    else if (phase == Phase::ANSWERING || plugin_->reply_fresh()) detail = plugin_->reply();
-    layout(status, detail);
-  }
+  // The app sent the tile's state (its options, and the data of a tile of an entity): the assistant's own phase does not
+  // come from it, but a state after create() is a good moment to ask for the picture once more (the same address costs
+  // nothing), as a card off the glass catches up when its page comes back.
+  void on_state(JsonObjectConst) override { refresh_(); }
+
+  void on_tick(uint32_t) override { refresh_(); }
 
   void on_theme() override {
+    if (caption_ != nullptr) ui::set_color(caption_, theme::INK);
     ui::set_color(status_, theme::INK);
     ui::set_color(detail_, theme::INK_SOFT);
-    on_tick(0);
+    refresh_();
   }
 
   void on_tap() override { plugin_->ask(); }
 
  private:
+  // What shows now: the picture and its words while the assistant waits, the icon and the lines while it does anything.
+  void refresh_() {
+    const Phase phase = plugin_->current();
+    const bool busy = phase == Phase::LISTENING || phase == Phase::THINKING || phase == Phase::ANSWERING;
+    const bool failed = plugin_->showing_failure();
+    const bool idle = phase == Phase::IDLE && !plugin_->reply_fresh();
+    if (place_ != nullptr) {
+      visible_(caption_, idle);
+      visible_(place_, idle);
+      visible_(icon_, !idle);
+      visible_(status_, !idle);
+      visible_(detail_, !idle);
+      if (idle) {
+        layout_picture_(plugin_->idle_line());
+        return;
+      }
+    }
+    std::string status = busy || failed ? plugin_->phase_word() : plugin_->idle_line();
+    // Under it: what was heard while it thinks, the reply while and after it answers.
+    std::string detail;
+    if (phase == Phase::THINKING) detail = plugin_->question();
+    else if (phase == Phase::ANSWERING || plugin_->reply_fresh()) detail = plugin_->reply();
+    ui::set_text(icon_, ui::icon(plugin_->phase_icon()));
+    ui::set_tone(icon_, plugin_->phase_tone(), theme::MUTED);
+    layout(status, detail);
+  }
+
+  // The picture only: the words of the wake phrase at the top, the largest of the screen's fonts that fits one line, and
+  // the picture under it over the rest of the card.
+  void layout_picture_(const std::string &caption) {
+    Font face = Font::BODY;
+    for (Font f : {Font::HEADLINE, Font::TITLE, Font::BODY_LARGE, Font::BODY}) {
+      face = f;
+      if (ui::text_width(caption, f) <= width_) break;
+    }
+    ui::set_font(caption_, face);
+    ui::set_text(caption_, caption);
+    const int line = ui::line_height(face), gap = ui::px(4);
+    lv_obj_set_pos(caption_, 0, 0);
+    lv_obj_set_size(caption_, width_, line);
+    lv_obj_set_pos(place_, 0, line + gap);
+    lv_obj_set_size(place_, width_, std::max(1, height_ - line - gap));
+    ui::set_picture(place_, CLIENT_CONNECTED_URL, tessera::Fit::COVER);
+  }
+
+  static void visible_(lv_obj_t *part, bool on) {
+    if (part == nullptr) return;
+    if (on) lv_obj_remove_flag(part, LV_OBJ_FLAG_HIDDEN);
+    else lv_obj_add_flag(part, LV_OBJ_FLAG_HIDDEN);
+  }
+
   // The icon, the status line and as many lines of the detail as fit: beside each other on a wide card, under each
   // other on any other. The status takes the largest of the screen's fonts that fits.
   void layout(const std::string &status, const std::string &detail) {
@@ -106,13 +168,18 @@ class AssistTile : public tessera::Tile {
   }
 
   VoiceAssist *plugin_;
+  bool picture_ = false;
   int width_ = 0, height_ = 0;
   bool wide_ = false;
   lv_obj_t *icon_{}, *status_{}, *detail_{};
+  // The 2 x 4 tile's picture and the words over it.
+  lv_obj_t *caption_{}, *place_{};
 };
 
 void VoiceAssist::setup() {
-  add_tile("assist", [this]() { return new AssistTile(this); });
+  add_tile("assist", [this]() { return new AssistTile(this, false); });
+  // The 2 x 4 tile: the same assistant, with its picture while it waits.
+  add_tile("sputnik", [this]() { return new AssistTile(this, true); });
   add_bar_item("busy", [this]() {
     tessera::BarItem item;
     const bool fresh_failure = showing_failure();
@@ -304,7 +371,7 @@ void VoiceAssist::ended() {
 }
 
 void VoiceAssist::failed(const std::string &code, const std::string &message) {
-  ESP_LOGW("voice_assist", "Assist failed: %s (%s)", code.c_str(), message.c_str());
+  ESP_LOGW("voice_assist_sputnik", "Assist failed: %s (%s)", code.c_str(), message.c_str());
   answer_ = message.empty() ? code : message;
   answered_at_ = millis();
   phase_ = Phase::FAILED;
@@ -438,4 +505,4 @@ std::string VoiceAssist::phase_word() const {
   }
 }
 
-}  // namespace esphome::voice_assist
+}  // namespace esphome::voice_assist_sputnik

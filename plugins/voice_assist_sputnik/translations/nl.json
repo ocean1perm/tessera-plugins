@@ -3,7 +3,7 @@
     "name": "Nederlands"
   },
   "screen": {
-    "name": "Spraakassistent",
+    "name": "Spoetnik",
     "listening": "Luistert…",
     "thinking": "Denkt na…",
     "answering": "Antwoordt",
@@ -19,10 +19,12 @@
     "show_popup": "Popup tonen"
   },
   "app": {
-    "name": "Spraakassistent",
-    "summary": "Praat vanaf het scherm met Assist van Home Assistant: een wekwoord op het scherm zelf, het antwoord uit zijn speaker.",
+    "name": "Spoetnik",
+    "summary": "Praat vanaf het scherm met Assist van Home Assistant: het wekwoord “Спутник” op het scherm zelf, het antwoord uit zijn speaker.",
     "tile_name": "Assistent",
-    "tile_example": "Zeg “Okay Nabu”",
+    "tile_example": "Zeg “Spoetnik”",
+    "tile_sputnik_name": "Spoetnik",
+    "tile_sputnik_example": "Zeg “Spoetnik”",
     "bar_busy": "Assistent",
     "bar_example": "Luistert…",
     "setting_wake_word": "Wekwoord",
