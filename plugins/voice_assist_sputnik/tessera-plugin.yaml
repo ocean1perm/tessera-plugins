@@ -5,7 +5,7 @@
 # its own, Whisper and Piper, OpenAI, Claude. It plays a sound when it starts to listen and a sound while Assist thinks.
 # It needs a microphone, a speaker and a media player, which a board brings (features/audio.yaml) or a plugin.
 id: voice_assist_sputnik
-version: 0.5.0
+version: 0.5.1
 api: "0.19"
 icon: robot
 maintainer: ocean1perm
