@@ -11,15 +11,13 @@
 #include "esphome/components/voice_assistant/voice_assistant.h"
 #include "esphome/components/smart_display/plugin_api.h"
 #include "esphome/components/smart_display/plugin_sound.h"
-#include "voice_popup.h"
 
 namespace esphome::voice_assist_sputnik {
 
 // The plugin: a tile that says what the assistant does and asks it on a tap, a 2 x 4 tile that shows its picture while
 // it waits, an item for the top bar while it is busy, on the screen's settings page the wake word, the phrase it listens
 // for, its two sounds and a row that asks now, and the sounds themselves: one when it starts to listen, a plop again and
-// again while Assist thinks; and the popup of a question (voice_popup.h), from the moment it listens until a while
-// after it answered.
+// again while Assist thinks.
 class VoiceAssist : public Component, public tessera::Plugin {
  public:
   void setup() override;
@@ -44,6 +42,9 @@ class VoiceAssist : public Component, public tessera::Plugin {
   void popup_off();
   void set_wake_sound(tessera::Sound s) { wake_sound_ = s; }
   void set_thinking_sound(tessera::Sound s) { thinking_sound_ = s; }
+
+  // Show popup was turned off: a popup that shows goes now.
+  void popup_off();
 
   // From plugin.yaml's triggers.
   void phase(Phase p);
@@ -83,8 +84,6 @@ class VoiceAssist : public Component, public tessera::Plugin {
   // A reply stays on the tile a while after it was spoken, and so does a failure.
   bool reply_fresh() const;
   bool showing_failure() const { return phase_ == Phase::FAILED && reply_fresh(); }
-  // What the popup shows now.
-  PopupView view() const;
 
  protected:
   voice_assistant::VoiceAssistant *assistant_{};
@@ -96,7 +95,7 @@ class VoiceAssist : public Component, public tessera::Plugin {
   tessera::Sound wake_sound_, thinking_sound_;
   tessera::SoundPlayer sounds_;
 
-  // Starts to listen: the wake sound, once, when it was not listening yet; and the popup.
+  // Starts to listen: the wake sound, once, when it was not listening yet.
   void listening_();
   // The wake word's claim on the microphone: made, or made again after a session, with the wake word's own answers to
   // losing it and getting it back. False when a higher role holds it; on_interval tries again, a refused claim is never
@@ -104,16 +103,7 @@ class VoiceAssist : public Component, public tessera::Plugin {
   bool claim_wake_word_();
   bool wake_wanted_{false};  // the wake word should listen
   bool wake_holds_{false};   // and holds the microphone
-  // The popup: shown while it listens, thinks and answers, and closed a while after (close_at_).
-  void popup_show_();
-  void popup_update_();
-  // The answer as far as the speaker has said it, at about the pace of speech, whole words.
-  std::string said_() const;
   media_player::MediaPlayer *media_player_{};
-  VoicePopup *popup_{};          // the popup that shows, or none: the core deletes it, on_dismiss tells us first
-  uint32_t speak_asked_{0};      // millis() when the answer went to the speaker, 0 for none
-  uint32_t speak_from_{0};       // millis() when it began to be heard, 0 before
-  uint32_t close_at_{0};         // millis() to close the popup at, 0 while it is busy
 
   Phase phase_{Phase::IDLE};
   std::string heard_, answer_;

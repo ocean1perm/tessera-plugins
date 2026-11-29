@@ -52,4 +52,3 @@ settings:
   - { key: wake_phrase, label: setting_wake_phrase, hint: setting_wake_phrase_hint }
   - { key: wake_sound, label: setting_wake_sound, hint: setting_wake_sound_hint }
   - { key: thinking_sound, label: setting_thinking_sound, hint: setting_thinking_sound_hint }
-  - { key: show_popup, label: setting_show_popup, hint: setting_show_popup_hint }

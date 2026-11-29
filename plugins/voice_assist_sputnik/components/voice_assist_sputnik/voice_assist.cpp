@@ -16,12 +16,6 @@ static constexpr uint32_t ICON_ANSWERING = 0xF057E;   // volume-high
 static constexpr uint32_t ICON_FAILED = 0xF169F;      // robot-confused
 // How long a reply or a failure stays on the tile after it was spoken.
 static constexpr uint32_t REPLY_SHOWN_MS = 20000;
-// How long the popup stays after the answer was spoken or a failure, to read it again (its close key or a tap closes it
-// sooner), and after a question that came to nothing (nothing heard, "never mind").
-static constexpr uint32_t POPUP_AFTER_MS = 30000, POPUP_EMPTY_MS = 2000;
-// The pace of the words in the popup: about that of Home Assistant's voices (Piper, Home Assistant Cloud), in
-// characters a second. The whole answer shows once the speaker is done.
-static constexpr uint32_t SPOKEN_CHARS_PER_S = 15;
 // How long after the answer went to the speaker its words start anyway, when the media player never says it plays.
 static constexpr uint32_t HEARD_AFTER_MS = 1500;
 static bool is_on(switch_::Switch *s) { return s == nullptr || s->state; }
@@ -44,15 +38,11 @@ class AssistTile : public tessera::Tile {
     width_ = c.width;
     height_ = c.height;
     wide_ = c.columns >= 2 && c.width > c.height * 3 / 2;
-    icon_ = ui::label(c.parent, Font::ICON, theme::MUTED);
-    lv_obj_set_style_text_align(icon_, LV_TEXT_ALIGN_CENTER, 0);
     status_ = ui::label(c.parent, Font::TITLE, theme::INK);
     detail_ = ui::label(c.parent, Font::BODY, theme::INK_SOFT);
     lv_label_set_long_mode(detail_, LV_LABEL_LONG_DOT);
-    if (!wide_) {
-      lv_obj_set_style_text_align(status_, LV_TEXT_ALIGN_CENTER, 0);
-      lv_obj_set_style_text_align(detail_, LV_TEXT_ALIGN_CENTER, 0);
-    }
+    lv_obj_set_style_text_align(status_, LV_TEXT_ALIGN_CENTER, 0);
+    lv_obj_set_style_text_align(detail_, LV_TEXT_ALIGN_CENTER, 0);
     // The 2 x 4 tile's picture, under the words of the wake phrase. A board without pictures (the CYD) shows the tile
     // as the assistant's own, without it.
     if (picture_ && ui::pictures()) {
@@ -89,7 +79,6 @@ class AssistTile : public tessera::Tile {
     if (place_ != nullptr) {
       visible_(caption_, idle);
       visible_(place_, idle);
-      visible_(icon_, !idle);
       visible_(status_, !idle);
       visible_(detail_, !idle);
       if (idle) {
@@ -102,8 +91,6 @@ class AssistTile : public tessera::Tile {
     std::string detail;
     if (phase == Phase::THINKING) detail = plugin_->question();
     else if (phase == Phase::ANSWERING || plugin_->reply_fresh()) detail = plugin_->reply();
-    ui::set_text(icon_, ui::icon(plugin_->phase_icon()));
-    ui::set_tone(icon_, plugin_->phase_tone(), theme::MUTED);
     layout(status, detail);
   }
 
@@ -131,39 +118,23 @@ class AssistTile : public tessera::Tile {
     else lv_obj_add_flag(part, LV_OBJ_FLAG_HIDDEN);
   }
 
-  // The icon, the status line and as many lines of the detail as fit: beside each other on a wide card, under each
-  // other on any other. The status takes the largest of the screen's fonts that fits.
+  // The status line and as many lines of the detail as fit: both centred, the status takes the largest font that fits.
   void layout(const std::string &status, const std::string &detail) {
-    const int icon_h = ui::line_height(Font::ICON);
-    const int text_w = wide_ ? width_ - icon_h - ui::px(12) : width_;
     Font face = Font::BODY;
     for (Font f : {Font::HEADLINE, Font::TITLE, Font::BODY_LARGE, Font::BODY}) {
       face = f;
-      if (ui::text_width(status, f) <= text_w) break;
+      if (ui::text_width(status, f) <= width_) break;
     }
     ui::set_font(status_, face);
     ui::set_text(status_, status);
     ui::set_text(detail_, detail);
     const int status_h = ui::line_height(face), line_h = ui::line_height(Font::BODY);
-    if (wide_) {
-      lv_obj_set_pos(icon_, 0, (height_ - icon_h) / 2);
-      lv_obj_set_size(icon_, icon_h, icon_h);
-      const int lines = detail.empty() ? 0 : std::max(1, std::min(3, (height_ - status_h) / line_h));
-      const int top = (height_ - status_h - lines * line_h) / 2;
-      lv_obj_set_pos(status_, icon_h + ui::px(12), top);
-      lv_obj_set_size(status_, text_w, status_h);
-      lv_obj_set_pos(detail_, icon_h + ui::px(12), top + status_h);
-      lv_obj_set_size(detail_, text_w, lines ? lines * line_h : 1);
-      return;
-    }
-    const int room = height_ - icon_h - status_h;
-    const int lines = detail.empty() || room < line_h ? 0 : std::min(3, room / line_h);
-    const int top = std::max(0, (height_ - icon_h - status_h - lines * line_h) / 2);
-    lv_obj_set_pos(icon_, 0, top);
-    lv_obj_set_size(icon_, width_, icon_h);
-    lv_obj_set_pos(status_, 0, top + icon_h);
+    const int lines = detail.empty() ? 0 : std::min(3, (height_ - status_h) / line_h);
+    const int total_h = status_h + lines * line_h;
+    const int top = std::max(0, (height_ - total_h) / 2);
+    lv_obj_set_pos(status_, 0, top);
     lv_obj_set_size(status_, width_, status_h);
-    lv_obj_set_pos(detail_, 0, top + icon_h + status_h);
+    lv_obj_set_pos(detail_, 0, top + status_h);
     lv_obj_set_size(detail_, width_, lines ? lines * line_h : 1);
   }
 
@@ -171,7 +142,7 @@ class AssistTile : public tessera::Tile {
   bool picture_ = false;
   int width_ = 0, height_ = 0;
   bool wide_ = false;
-  lv_obj_t *icon_{}, *status_{}, *detail_{};
+  lv_obj_t *status_{}, *detail_{};
   // The 2 x 4 tile's picture and the words over it.
   lv_obj_t *caption_{}, *place_{};
 };
@@ -230,27 +201,11 @@ void VoiceAssist::loop() {
   if (phase_ == Phase::THINKING && is_on(thinking_sound_on_) && !sounds_.playing()) sounds_.play(thinking_sound_);
   sounds_.loop();
   const uint32_t now = millis();
-  // The answer is heard once the media player announces it (it buffers first), or a moment after it went there.
-  if (speak_asked_ && !speak_from_) {
-    const bool playing = media_player_ != nullptr && media_player_->state == media_player::MEDIA_PLAYER_STATE_ANNOUNCING;
-    if (playing || now - speak_asked_ >= HEARD_AFTER_MS) {
-      speak_from_ = now;
-      popup_update_();
-    }
-  }
   // Spoken: the pipeline ran out and voice_assistant has nothing playing any more (it keeps running until the
   // announcement finished, after the pipeline's own end).
   if (phase_ == Phase::ANSWERING && !busy()) {
     phase_ = Phase::IDLE;
     tessera::refresh();
-    popup_update_();
-  }
-  if (popup_ != nullptr && !busy() && phase_ != Phase::LISTENING && !close_at_)
-    close_at_ = now + (answer_.empty() && phase_ != Phase::FAILED ? POPUP_EMPTY_MS : POPUP_AFTER_MS);
-  if (popup_ != nullptr && close_at_ && (int32_t) (now - close_at_) >= 0) {
-    popup_ = nullptr;
-    close_at_ = 0;
-    tessera::close_popup(this);
   }
 }
 
@@ -259,83 +214,25 @@ void VoiceAssist::listening_() {
   phase_ = Phase::LISTENING;
   heard_.clear();
   answer_.clear();
-  speak_asked_ = speak_from_ = close_at_ = 0;
-  popup_show_();
 }
 
 void VoiceAssist::popup_off() {
-  if (popup_ == nullptr) return;
-  popup_ = nullptr;
-  close_at_ = 0;
-  tessera::close_popup(this);
+  // Popup removed: tile text updates only.
 }
 
-void VoiceAssist::popup_show_() {
-  if (popup_ != nullptr || !is_on(show_popup_on_)) return;
-  tessera::show_popup(this, [this]() {
-    popup_ = new VoicePopup([this]() { return view(); },
-                            // A tap on it stops what runs; once it is done, it closes.
-                            [this]() {
-                              if (busy()) {
-                                assistant_->request_stop();
-                              } else {
-                                popup_ = nullptr;
-                                close_at_ = 0;
-                                tessera::close_popup(this);
-                              }
-                            },
-                            // It went by itself (a tap beside it, an alert, standby, an update): what runs stops too.
-                            [this]() {
-                              popup_ = nullptr;
-                              close_at_ = 0;
-                              stop();
-                            });
-    return popup_;
-  });
-}
+std::string VoiceAssist::idle_line() const {
 
-void VoiceAssist::popup_update_() {
-  if (popup_ != nullptr) popup_->show(false);
-}
-
-std::string VoiceAssist::said_() const {
-  if (answer_.empty()) return {};
-  // A failure, and an answer the speaker is done with, show whole.
-  if (phase_ == Phase::FAILED || phase_ == Phase::IDLE) return answer_;
-  if (!speak_from_) return {};
-  const size_t chars = (size_t) ((millis() - speak_from_) * SPOKEN_CHARS_PER_S / 1000);
-  if (chars >= answer_.size()) return answer_;
-  // Whole words only, and never half a character.
-  size_t end = answer_.find(' ', chars);
-  if (end == std::string::npos) return answer_;
-  return answer_.substr(0, end);
-}
-
-PopupView VoiceAssist::view() const {
-  PopupView v;
-  // Once it is done (spoken, or nothing came of it) the disc stands still with the assistant and its name, until the
-  // popup closes.
-  v.phase = phase_;
-  v.icon = phase_ == Phase::IDLE ? ICON_ASSISTANT : phase_icon();
-  v.tone = phase_ == Phase::FAILED ? tessera::Tone::ALERT : phase_ == Phase::THINKING ? tessera::Tone::BUSY
-                                                                                       : tessera::Tone::ACCENT;
-  v.word = phase_ == Phase::IDLE ? std::string(text("name")) : phase_word();
-  v.heard = heard_;
-  v.said = said_();
-  return v;
-}
+std::string VoiceAssist::idle_line() const {
 
 void VoiceAssist::phase(Phase p) {
   if (p == Phase::LISTENING) listening_();
   else phase_ = p;
   tessera::refresh();
-  popup_update_();
 }
 
 void VoiceAssist::heard(const std::string &text) {
   heard_ = text;
   tessera::refresh();
-  popup_update_();
 }
 
 void VoiceAssist::answer(const std::string &text) {
@@ -345,7 +242,6 @@ void VoiceAssist::answer(const std::string &text) {
   answered_at_ = millis();
   phase_ = Phase::ANSWERING;
   tessera::refresh();
-  popup_update_();
 }
 
 void VoiceAssist::speaking(const std::string &url) {
@@ -353,13 +249,11 @@ void VoiceAssist::speaking(const std::string &url) {
   // A streamed answer starts to play before Assist has finished it (its words come with tts_start, later): the thinking
   // is over here, and so is a plop that is still going.
   if (sounds_.playing(thinking_sound_)) sounds_.stop();
-  if (!speak_asked_) speak_asked_ = millis();
   if (phase_ == Phase::LISTENING || phase_ == Phase::THINKING) {
     phase_ = Phase::ANSWERING;
     answered_at_ = millis();
   }
   tessera::refresh();
-  popup_update_();
 }
 
 void VoiceAssist::ended() {
@@ -367,7 +261,6 @@ void VoiceAssist::ended() {
   // speaker is done with it, and a failure stays as it is.
   if (phase_ == Phase::LISTENING || phase_ == Phase::THINKING) phase_ = Phase::IDLE;
   tessera::refresh();
-  popup_update_();
 }
 
 void VoiceAssist::failed(const std::string &code, const std::string &message) {
@@ -375,9 +268,7 @@ void VoiceAssist::failed(const std::string &code, const std::string &message) {
   answer_ = message.empty() ? code : message;
   answered_at_ = millis();
   phase_ = Phase::FAILED;
-  speak_asked_ = speak_from_ = 0;
   tessera::refresh();
-  popup_update_();
 }
 
 void VoiceAssist::choose_phrase(size_t index) {
@@ -455,7 +346,6 @@ void VoiceAssist::ask() {
   listening_();
   assistant_->request_start(false, true);
   tessera::refresh();
-  popup_update_();
 }
 
 void VoiceAssist::stop() {

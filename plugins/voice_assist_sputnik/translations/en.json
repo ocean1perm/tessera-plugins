@@ -15,8 +15,7 @@
     "wake_phrase": "Wake phrase",
     "ask": "Ask now",
     "wake_sound": "Wake sound",
-    "thinking_sound": "Thinking sound",
-    "show_popup": "Show popup"
+    "thinking_sound": "Thinking sound"
   },
   "app": {
     "name": "Sputnik",
@@ -34,8 +33,6 @@
     "setting_wake_sound": "Wake sound",
     "setting_wake_sound_hint": "A short sound when the screen starts to listen, after the wake phrase or a tap.",
     "setting_thinking_sound": "Thinking sound",
-    "setting_thinking_sound_hint": "A soft sound, again and again, while Home Assistant works out the answer.",
-    "setting_show_popup": "Show popup",
-    "setting_show_popup_hint": "A popup over the screen while it listens, thinks and answers, with what it heard and the answer as it is spoken."
+    "setting_thinking_sound_hint": "A soft sound, again and again, while Home Assistant works out the answer."
   }
 }
