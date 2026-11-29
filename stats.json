@@ -44,15 +44,15 @@
    "homes": 2
   },
   "custom_card": {
-   "likes": 30,
+   "likes": 31,
    "rating": 4.7,
-   "ratings": 104,
+   "ratings": 105,
    "homes": 84
   },
   "dwd_rain": {
    "likes": 5,
    "rating": 4.2,
-   "ratings": 29,
+   "ratings": 30,
    "homes": 22
   },
   "electricity_price": {
@@ -107,7 +107,7 @@
    "likes": 4,
    "rating": 4.3,
    "ratings": 4,
-   "homes": 21
+   "homes": 22
   },
   "ov_departures": {
    "likes": 4,
@@ -154,7 +154,7 @@
   "screen_camera": {
    "likes": 11,
    "rating": 4.7,
-   "ratings": 42,
+   "ratings": 44,
    "homes": 63
   },
   "select_buttons": {
@@ -167,7 +167,7 @@
    "likes": 11,
    "rating": 4.6,
    "ratings": 53,
-   "homes": 54
+   "homes": 53
   },
   "sweden_public_transport": {
    "likes": 0,
@@ -202,8 +202,8 @@
   "timers": {
    "likes": 8,
    "rating": 4.6,
-   "ratings": 40,
-   "homes": 38
+   "ratings": 41,
+   "homes": 37
   },
   "toothbrush": {
    "likes": 2,
@@ -214,7 +214,7 @@
   "vinyl_deck": {
    "likes": 3,
    "rating": 4.9,
-   "ratings": 7,
+   "ratings": 8,
    "homes": 19
   },
   "voice_assist": {
