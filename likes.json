@@ -1,12 +1,12 @@
 {
  "format": 1,
  "likes": {
-  "air_quality": 3,
+  "air_quality": 4,
   "bt_proxy": 2,
   "buienradar": 6,
   "cinema": 2,
   "creality": 1,
-  "custom_card": 29,
+  "custom_card": 30,
   "dwd_rain": 5,
   "electricity_price": 6,
   "energidata_price": 5,
@@ -24,7 +24,7 @@
   "scmt": 2,
   "screen_camera": 11,
   "select_buttons": 1,
-  "status_tile": 9,
+  "status_tile": 10,
   "tankerkoenig": 5,
   "tap_sound": 2,
   "thermo_dial": 11,
