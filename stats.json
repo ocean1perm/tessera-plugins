@@ -4,8 +4,8 @@
   "air_quality": {
    "likes": 4,
    "rating": 4.4,
-   "ratings": 12,
-   "homes": 20
+   "ratings": 13,
+   "homes": 21
   },
   "av_wall_panel_controls": {
    "likes": 0,
@@ -29,7 +29,7 @@
    "likes": 2,
    "rating": 4.7,
    "ratings": 3,
-   "homes": 3
+   "homes": 4
   },
   "code_lock": {
    "likes": 0,
@@ -47,7 +47,7 @@
    "likes": 30,
    "rating": 4.7,
    "ratings": 101,
-   "homes": 83
+   "homes": 82
   },
   "dwd_rain": {
    "likes": 5,
@@ -101,7 +101,7 @@
    "likes": 8,
    "rating": 4.7,
    "ratings": 17,
-   "homes": 24
+   "homes": 23
   },
   "ora": {
    "likes": 3,
@@ -131,13 +131,13 @@
    "likes": 4,
    "rating": 4.6,
    "ratings": 15,
-   "homes": 27
+   "homes": 28
   },
   "plane_radar": {
    "likes": 1,
    "rating": 4.5,
    "ratings": 14,
-   "homes": 12
+   "homes": 13
   },
   "pollen": {
    "likes": 2,
@@ -220,8 +220,8 @@
   "voice_assist": {
    "likes": 15,
    "rating": 4.5,
-   "ratings": 47,
-   "homes": 43
+   "ratings": 48,
+   "homes": 44
   },
   "waste_collection": {
    "likes": 18,
@@ -255,8 +255,8 @@
   },
   "world_clock": {
    "likes": 4,
-   "rating": 4.6,
-   "ratings": 21,
+   "rating": 4.5,
+   "ratings": 22,
    "homes": 19
   }
  }
