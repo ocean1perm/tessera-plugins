@@ -37,17 +37,13 @@ class VoiceAssist : public Component, public tessera::Plugin {
   void set_media_player(media_player::MediaPlayer *m) { media_player_ = m; }
   void set_wake_sound_on(switch_::Switch *s) { wake_sound_on_ = s; }
   void set_thinking_sound_on(switch_::Switch *s) { thinking_sound_on_ = s; }
-  void set_show_popup_on(switch_::Switch *s) { show_popup_on_ = s; }
-  // Show popup was turned off: a popup that shows goes now.
-  void popup_off();
   void set_wake_sound(tessera::Sound s) { wake_sound_ = s; }
   void set_thinking_sound(tessera::Sound s) { thinking_sound_ = s; }
 
-  // Show popup was turned off: a popup that shows goes now.
-  void popup_off();
-
   // From plugin.yaml's triggers.
   void phase(Phase p);
+  // Show popup was turned off: no-op now (popup removed).
+  void popup_off();
   void heard(const std::string &text);
   void answer(const std::string &text);
   // The answer goes to the speaker (`url` of the intent's progress when it streams, of the speech's end when it does
@@ -91,7 +87,7 @@ class VoiceAssist : public Component, public tessera::Plugin {
   switch_::Switch *wake_word_on_{};
   select::Select *wake_phrase_{};
   std::vector<micro_wake_word::WakeWordModel *> phrases_;
-  switch_::Switch *wake_sound_on_{}, *thinking_sound_on_{}, *show_popup_on_{};
+  switch_::Switch *wake_sound_on_{}, *thinking_sound_on_{};
   tessera::Sound wake_sound_, thinking_sound_;
   tessera::SoundPlayer sounds_;
 
