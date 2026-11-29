@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generated": "2026-11-29T06:31:57Z",
+ "generated": "2026-11-29T07:37:02Z",
  "plugin_api": "0.29",
  "blocked": [],
  "featured": [
@@ -3357,7 +3357,7 @@
    "status": "ok",
    "release": {
     "version": "0.4.0",
-    "sha": "4754f613ec9133e54109e3612da6aa6856d0ca81",
+    "sha": "c7178739b640813207bdfaaf503ef886e7639107",
     "date": "2026-11-29"
    },
    "manifest": {
